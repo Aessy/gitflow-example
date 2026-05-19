@@ -1,0 +1,14 @@
+Due Dates & Reminders
+=====================
+due_at: ISO 8601 datetime, optional, nullable
+Filters: overdue=true, due_before, due_after
+
+Reminders:
+  POST/GET/DELETE  /tasks/:id/reminders[/:rid]
+  Delivery: webhook (3x retry) -> fallback to in-app GET /users/me/reminders
+
+Recurring reminders:
+  - "recurrence" field accepts cron expression (max every 1h)
+    e.g. { "remind_at": "2024-06-01T09:00:00Z", "recurrence": "0 9 * * 1-5" }
+  - Recurrence stops when task moves to done or cancelled
+  - Maximum 5 active reminders per task per user
