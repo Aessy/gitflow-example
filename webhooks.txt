@@ -1,0 +1,6 @@
+Webhooks
+========
+[WIP] Outbound webhook configuration.
+
+Webhook model:
+  - id, owner_id, url (https only), events[], created_at
