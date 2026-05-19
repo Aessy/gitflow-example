@@ -5,9 +5,11 @@ Webhook model: id, owner_id, url (https), events[], secret, created_at, active
 CRUD: POST/GET/PATCH/DELETE /webhooks[/:id]
 Events: task.created/updated/deleted, comment.created, reminder.triggered
 Payload: { event, timestamp, data }  |  Signature: X-Taskr-Signature sha256 HMAC
+Delivery: 5s timeout, 3x retry; auto-deactivate on exhaustion
+Log: GET /webhooks/:id/deliveries  (last 50, 30-day retention)
 
-Delivery:
-  - Taskr attempts delivery with a 5s timeout
-  - On non-2xx or timeout: retry up to 3x with exponential backoff
-  - After 3 failures the webhook is marked inactive; owner notified via email
-  - Delivery log: GET /webhooks/:id/deliveries  (last 50, 30-day retention)
+Testing:
+  POST /webhooks/:id/test
+  Fires a synthetic task.created event to the configured URL.
+  Response: { "status": 200, "latency_ms": 42 } or error detail.
+  Does not count against delivery quotas.
