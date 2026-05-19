@@ -1,6 +1,15 @@
 Webhooks
 ========
-[WIP] Outbound webhook configuration.
-
 Webhook model:
-  - id, owner_id, url (https only), events[], created_at
+  - id, owner_id, url (https only), events[], secret, created_at, active (bool)
+
+Endpoints:
+  POST   /webhooks          Register a webhook
+  GET    /webhooks          List own webhooks
+  GET    /webhooks/:id      Get webhook details
+  PATCH  /webhooks/:id      Update url, events, active flag
+  DELETE /webhooks/:id      Remove webhook
+
+Supported events:
+  task.created  task.updated  task.deleted
+  comment.created  reminder.triggered
