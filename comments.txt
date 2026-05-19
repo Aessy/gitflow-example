@@ -7,10 +7,11 @@ Endpoints:
   POST/GET  /tasks/:id/comments
   PATCH/DELETE  /tasks/:id/comments/:cid
 
-Mentions:
-  - @username syntax in body triggers a notification to the mentioned user
-  - Mentions are resolved at write time; invalid usernames silently ignored
-  - Maximum 10 mentions per comment
+Mentions: @username -> notification, resolved at write time, max 10
+Markdown: raw body + rendered_html in responses
 
-Markdown rendering:
-  - Body stored as raw text; clients receive both raw and rendered_html fields
+Reaction emoji:
+  POST   /tasks/:id/comments/:cid/reactions   { "emoji": "thumbsup" }
+  DELETE /tasks/:id/comments/:cid/reactions/:emoji
+  - One reaction per emoji per user per comment
+  - GET comment response includes reactions: { "thumbsup": 3, "tada": 1, ... }
