@@ -4,15 +4,10 @@ Webhook model: id, owner_id, url (https), events[], secret, created_at, active
 
 CRUD: POST/GET/PATCH/DELETE /webhooks[/:id]
 Events: task.created/updated/deleted, comment.created, reminder.triggered
+Payload: { event, timestamp, data }  |  Signature: X-Taskr-Signature sha256 HMAC
 
-Payload format:
-  {
-    "event":      "task.updated",
-    "timestamp":  "2024-06-01T10:00:00Z",
-    "data":       { ...full resource object... }
-  }
-
-Security:
-  - Each delivery includes header X-Taskr-Signature: sha256=<hmac>
-  - HMAC computed over raw body with the webhook secret
-  - Receivers should verify signature before processing
+Delivery:
+  - Taskr attempts delivery with a 5s timeout
+  - On non-2xx or timeout: retry up to 3x with exponential backoff
+  - After 3 failures the webhook is marked inactive; owner notified via email
+  - Delivery log: GET /webhooks/:id/deliveries  (last 50, 30-day retention)
